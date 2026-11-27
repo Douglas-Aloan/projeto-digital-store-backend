@@ -1,0 +1,44 @@
+{
+  "name": "projeto-digital-store-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API do projeto Digital Store - Digital College",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "setup": "node scripts/setup.js",
+    "db:create": "sequelize-cli db:create",
+    "db:migrate": "sequelize-cli db:migrate",
+    "db:undo": "sequelize-cli db:migrate:undo:all",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage"
+  },
+  "engines": { "node": ">=22.12" },
+  "overrides": {
+    "glob@>=9.0.0 <14.0.2": "14.0.6",
+    "minimatch@>=7.0.0 <11.0.1": "11.0.9",
+    "sequelize": { "uuid": "11.1.1" }
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.6",
+    "sequelize": "^6.37.8",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.10",
+    "sequelize-cli": "^6.6.5",
+    "supertest": "^7.3.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": ["<rootDir>/tests/environment.js"],
+    "testTimeout": 20000,
+    "collectCoverageFrom": ["src/**/*.js", "!src/server.js", "!src/config/openapi.js"]
+  }
+}

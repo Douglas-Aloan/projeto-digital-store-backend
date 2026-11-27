@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.local/
+coverage/
+output/
+uploads/*
+!uploads/.gitkeep
+*.log

@@ -1,0 +1,20 @@
+services:
+  db:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:${DB_PORT:-3307}:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-digital_store}
+      MYSQL_USER: ${DB_USER:-digital_store}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Execute npm run setup primeiro}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Execute npm run setup primeiro}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init-test-db.sh:/docker-entrypoint-initdb.d/init-test-db.sh:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  mysql_data:
