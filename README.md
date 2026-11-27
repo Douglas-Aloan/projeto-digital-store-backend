@@ -9,6 +9,7 @@ API para cadastrar usuários, categorias e produtos. O projeto usa Node.js, Expr
 ## Requisitos
 
 - Node.js 22.12 ou superior.
+- npm 11.9 ou superior (o Node 24 já acompanha npm 11). Para conferir, use `npm --version`. Se necessário, atualize com `npm install --global npm@11.9.0`.
 - MySQL 8.4, ou Docker com Compose para subir o banco.
 
 ## Como rodar com Docker
